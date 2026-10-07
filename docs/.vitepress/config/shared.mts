@@ -1,12 +1,12 @@
 import type { DefaultTheme, UserConfig } from 'vitepress'
 
-const ORG = 'https://github.com/ly-ultra-ui'
-const REPO = `${ORG}/ly-ultra-ui.github.io`
+const ORG = 'https://github.com/yoview-ui'
+const REPO = `${ORG}/yoview-ui.github.io`
 
-const SITE_ORIGIN = 'https://ly-ultra-ui.github.io'
+const SITE_ORIGIN = 'https://yoview-ui.github.io'
 
 /**
- * Deploy base. This repository *is* the ly-ultra-ui organisation's Pages site,
+ * Deploy base. This repository *is* the yoview-ui organisation's Pages site,
  * so it is served from the domain root. To publish to a project sub-path
  * instead, set this to '/<repo-name>/' — assets, the favicon, the sitemap and
  * every link built by useLocalePath() follow from here.
