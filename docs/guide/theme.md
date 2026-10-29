@@ -209,6 +209,23 @@ UPButton(text: '确定', customStyle: const {'marginTop': '20', 'width': '200'})
 - **React Native / Taro** — `UPThemeProvider` 读取系统外观，也可手动传 `mode="dark"`。
 - **uni-app / uni-app-x** — 在 `manifest.json` 里开启 `darkmode`，并提供 `theme.json` 色值表。
 
+### uni-app 运行时主题（uview-plus 3.8+）
+
+组件颜色由运行时 `--up-*` CSS 变量驱动，默认跟随系统深色模式（监听 `uni.onThemeChange` 自动切换）。主题 API 都挂在 `uni.$u` 上：
+
+```js
+// 固定主题，关闭跟随系统（用户找的"开关"就是这个）
+uni.$u.setThemePreference('light') // 固定浅色，'dark' 固定深色
+uni.$u.setThemePreference('system') // 恢复跟随系统（默认值）
+
+uni.$u.setTheme('dark') // 固定深色的快捷方法，效果同 setThemePreference('dark')
+uni.$u.getThemePreference() // 当前偏好：'system' | 'light' | 'dark'
+```
+
+- 偏好会持久化到本地（storage 键 `u-theme-mode`），下次启动自动恢复，因此在 `App.vue` 的 `onLaunch` 或应用的设置页里调用一次即可。
+- 固定为 `light` / `dark` 后，系统深色模式切换不再影响组件主题；想重新跟随系统调 `setThemePreference('system')`。
+- 原生导航栏、tabBar、页面背景跟随运行时主题，需要显式开启：`uni.$u.setConfig({ config: { nativeThemeSync: true } })`（默认关闭，避免覆盖项目已有的 `pages.json` / `theme.json`）。
+
 ## 图标字体
 
 图标组件用的是内置的 `upicon` 字体。原生三端需要在启动时注册一次：

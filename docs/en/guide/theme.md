@@ -209,6 +209,23 @@ Because components read semantic tokens, dark mode is a token swap rather than a
 - **React Native / Taro** — `UPThemeProvider` reads the system appearance, or accepts `mode="dark"`.
 - **uni-app / uni-app-x** — enable `darkmode` in `manifest.json` and supply a `theme.json` colour map.
 
+### uni-app runtime theme (uview-plus 3.8+)
+
+Component colours are driven by runtime `--up-*` CSS variables and follow the system dark mode by default (via a `uni.onThemeChange` listener). The theme APIs live on `uni.$u`:
+
+```js
+// Pin the theme and stop following the system — the switch you are looking for
+uni.$u.setThemePreference('light') // pin light; 'dark' pins dark
+uni.$u.setThemePreference('system') // follow the system again (default)
+
+uni.$u.setTheme('dark') // shortcut for pinning dark, same as setThemePreference('dark')
+uni.$u.getThemePreference() // current preference: 'system' | 'light' | 'dark'
+```
+
+- The preference is persisted locally (storage key `u-theme-mode`) and restored on the next launch, so calling it once in `App.vue` `onLaunch` (or in your app's settings page) is enough.
+- While pinned to `light` / `dark`, system appearance changes no longer affect component themes; call `setThemePreference('system')` to follow the system again.
+- To make the native navigation bar, tab bar and page background follow the runtime theme, opt in with `uni.$u.setConfig({ config: { nativeThemeSync: true } })` (off by default so your existing `pages.json` / `theme.json` are not overridden).
+
 ## The icon font
 
 Icons come from the bundled `upicon` font. The native platforms register it at start-up:
